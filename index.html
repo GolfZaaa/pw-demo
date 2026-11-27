@@ -97,7 +97,8 @@
       margin-bottom: 8px;
     }
 
-    .form-input {
+
+   .form-input-username {
       width: 100%;
       background-color: var(--input-bg);
       border: 1px solid var(--input-border);
@@ -109,7 +110,25 @@
       transition: border-color 0.2s, box-shadow 0.2s;
     }
 
-    .form-input:focus {
+    .form-input-username:focus {
+      border-color: var(--input-focus);
+      box-shadow: 0 0 0 2px rgba(245, 184, 46, 0.15);
+    }
+
+
+    .form-input-password {
+      width: 100%;
+      background-color: var(--input-bg);
+      border: 1px solid var(--input-border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      color: #fff;
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .form-input-password:focus {
       border-color: var(--input-focus);
       box-shadow: 0 0 0 2px rgba(245, 184, 46, 0.15);
     }
@@ -446,16 +465,40 @@
   <main id="login-page" class="page active">
     <div class="login-card">
       <h1 class="login-title">เข้าสู่ระบบ</h1>
+
+      <!-- 1. เพิ่มกล่องแสดงข้อความ Error สำหรับ Playwright -->
+      <div class="error-message" style="display: none; color: #ef4444; margin-bottom: 16px; text-align: center;">
+        ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง
+      </div>
+
       <form id="login-form">
         <div class="form-group">
           <label class="form-label" for="username">Username</label>
-          <input type="text" id="username" class="form-input" autocomplete="username" placeholder="กรอกชื่อผู้ใช้" required>
+          <!-- 2. เพิ่ม data-testid ให้ตรงกับ getByTestId -->
+          <input 
+            type="text" 
+            id="username111" 
+            class="form-input-username" 
+            data-testid="user-input" 
+            autocomplete="username" 
+            placeholder="กรอกชื่อผู้ใช้" 
+            required
+          >
         </div>
         <div class="form-group">
           <label class="form-label" for="password">Password</label>
-          <input type="password" id="password" class="form-input" autocomplete="current-password" placeholder="กรอกรหัสผ่าน" required>
+          <!-- 3. เพิ่ม data-testid ให้ตรงกับ getByTestId -->
+          <input 
+            type="password" 
+            class="form-input-password" 
+            data-testid="password-input" 
+            autocomplete="current-password" 
+            placeholder="กรอกรหัสผ่าน" 
+            required
+          >
         </div>
-        <button type="submit" class="btn-login">Login</button>
+        <!-- 4. เพิ่ม data-testid และ id ให้ปุ่ม -->
+        <button type="submit" class="btn-login" data-testid="login">Login</button>
       </form>
     </div>
   </main>
@@ -520,6 +563,7 @@
     </div>
   </div>
 
+
   <!-- JAVASCRIPT LOGIC -->
   <script>
     // State management
@@ -534,6 +578,7 @@
     const loginPage = document.getElementById('login-page');
     const dashboardPage = document.getElementById('dashboard-page');
     const loginForm = document.getElementById('login-form');
+    const errorMessage = document.querySelector('.error-message');
     const logoutBtn = document.getElementById('logout-btn');
     const itemsTbody = document.getElementById('items-tbody');
     const emptyState = document.getElementById('empty-state');
@@ -569,9 +614,20 @@
     // Login Handler
     loginForm.addEventListener('submit', (e) => {
       e.preventDefault();
+      const username = document.querySelector('.form-input-username').value;
+      const password = document.querySelector('.form-input-password').value;
+      if(username === 'admin' && password === '1234') {
+
+        errorMessage.style.display = 'none';
+
       isLoggedIn = true;
       localStorage.setItem('is_logged_in', 'true');
       showPage('dashboard');
+      }else{
+        errorMessage.style.display = 'block';
+        // alert('ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง');
+      }
+      
     });
 
     // Logout Handler
