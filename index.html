@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BORNTODEV DASHBOARD</title>
+  <!-- Google Fonts: Prompt & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-main: #0c1017;
+      --card-bg: #151b24;
+      --card-border: rgba(255, 255, 255, 0.05);
+      --input-bg: #0b0e14;
+      --input-border: #1f2735;
+      --input-focus: #f5b82e;
+      --text-main: #e2e8f0;
+      --text-muted: #64748b;
+      --text-sub: #94a3b8;
+      --accent-yellow: #f5b82e;
+      --accent-yellow-hover: #e0a524;
+      --danger: #ef4444;
+      --badge-high-bg: #30171d;
+      --badge-high-text: #f87171;
+      --badge-med-bg: #2e2412;
+      --badge-med-text: #fbbf24;
+      --badge-low-bg: #13271f;
+      --badge-low-text: #34d399;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Prompt', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Page Visibility Controls */
+    .page {
+      display: none;
+      width: 100%;
+      min-height: 100vh;
+    }
+
+    .page.active {
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* =========================================
+       LOGIN PAGE
+       ========================================= */
+    #login-page {
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .login-card {
+      background-color: var(--card-bg);
+      width: 100%;
+      max-width: 440px;
+      padding: 40px 36px 44px;
+      border-radius: 20px;
+      box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.7);
+      border: 1px solid var(--card-border);
+    }
+
+    .login-title {
+      color: var(--accent-yellow);
+      font-size: 1.6rem;
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 28px;
+      letter-spacing: 0.5px;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-label {
+      display: block;
+      color: var(--text-sub);
+      font-size: 0.9rem;
+      font-weight: 400;
+      margin-bottom: 8px;
+    }
+
+    .form-input {
+      width: 100%;
+      background-color: var(--input-bg);
+      border: 1px solid var(--input-border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      color: #fff;
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .form-input:focus {
+      border-color: var(--input-focus);
+      box-shadow: 0 0 0 2px rgba(245, 184, 46, 0.15);
+    }
+
+    .btn-login {
+      width: 100%;
+      background-color: var(--accent-yellow);
+      color: #0b0e14;
+      font-size: 1rem;
+      font-weight: 600;
+      border: none;
+      border-radius: 10px;
+      padding: 12px;
+      cursor: pointer;
+      margin-top: 10px;
+      transition: background-color 0.2s, transform 0.1s;
+    }
+
+    .btn-login:hover {
+      background-color: var(--accent-yellow-hover);
+    }
+
+    .btn-login:active {
+      transform: scale(0.99);
+    }
+
+    /* =========================================
+       DASHBOARD PAGE
+       ========================================= */
+    #dashboard-page {
+      padding-bottom: 60px;
+    }
+
+    .navbar {
+      width: 100%;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 24px 20px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .brand-title {
+      color: var(--accent-yellow);
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+
+    .logout-btn {
+      color: var(--text-sub);
+      font-size: 0.9rem;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 6px 10px;
+      border-radius: 6px;
+      transition: color 0.2s, background-color 0.2s;
+    }
+
+    .logout-btn:hover {
+      color: #fff;
+      background-color: rgba(255, 255, 255, 0.05);
+    }
+
+    .dashboard-container {
+      width: 100%;
+      max-width: 1100px;
+      margin: 36px auto 0;
+      padding: 0 20px;
+    }
+
+    .content-card {
+      background-color: var(--card-bg);
+      border-radius: 18px;
+      border: 1px solid var(--card-border);
+      padding: 28px 32px 36px;
+      box-shadow: 0 20px 30px -10px rgba(0, 0, 0, 0.5);
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+    }
+
+    .card-title {
+      color: var(--accent-yellow);
+      font-size: 1.15rem;
+      font-weight: 600;
+    }
+
+    .btn-add {
+      background-color: var(--accent-yellow);
+      color: #0b0e14;
+      font-size: 0.9rem;
+      font-weight: 600;
+      border: none;
+      border-radius: 8px;
+      padding: 9px 18px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background-color 0.2s, transform 0.1s;
+    }
+
+    .btn-add:hover {
+      background-color: var(--accent-yellow-hover);
+    }
+
+    .btn-add:active {
+      transform: scale(0.98);
+    }
+
+    /* Table Styles */
+    .table-container {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    .items-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+    .items-table th {
+      color: var(--text-muted);
+      font-weight: 400;
+      font-size: 0.88rem;
+      padding: 12px 14px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .items-table td {
+      padding: 16px 14px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+      font-size: 0.95rem;
+      vertical-align: middle;
+    }
+
+    .items-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .col-name {
+      width: 60%;
+      color: #f1f5f9;
+      font-weight: 400;
+    }
+
+    .col-priority {
+      width: 25%;
+      text-align: center;
+    }
+
+    .col-action {
+      width: 15%;
+      text-align: right;
+    }
+
+    .items-table th.col-priority {
+      text-align: center;
+    }
+
+    .items-table th.col-action {
+      text-align: right;
+    }
+
+    /* Badges */
+    .badge {
+      display: inline-block;
+      padding: 4px 18px;
+      border-radius: 9999px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      text-transform: capitalize;
+    }
+
+    .badge-high {
+      background-color: var(--badge-high-bg);
+      color: var(--badge-high-text);
+      border: 1px solid rgba(248, 113, 113, 0.2);
+    }
+
+    .badge-medium {
+      background-color: var(--badge-med-bg);
+      color: var(--badge-med-text);
+      border: 1px solid rgba(251, 191, 36, 0.2);
+    }
+
+    .badge-low {
+      background-color: var(--badge-low-bg);
+      color: var(--badge-low-text);
+      border: 1px solid rgba(52, 211, 153, 0.2);
+    }
+
+    .btn-delete {
+      background: none;
+      border: none;
+      color: var(--text-sub);
+      cursor: pointer;
+      font-size: 0.9rem;
+      padding: 4px 8px;
+      border-radius: 4px;
+      transition: color 0.15s, background-color 0.15s;
+    }
+
+    .btn-delete:hover {
+      color: var(--danger);
+      background-color: rgba(239, 68, 68, 0.1);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    /* =========================================
+       MODAL POPUP
+       ========================================= */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.7);
+      backdrop-filter: blur(4px);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      z-index: 1000;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+
+    .modal-overlay.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-card {
+      background-color: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 18px;
+      width: 100%;
+      max-width: 440px;
+      padding: 28px 26px;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7);
+      transform: scale(0.95);
+      transition: transform 0.2s ease;
+    }
+
+    .modal-overlay.open .modal-card {
+      transform: scale(1);
+    }
+
+    .modal-title {
+      color: var(--accent-yellow);
+      font-size: 1.2rem;
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+
+    .form-select {
+      width: 100%;
+      background-color: var(--input-bg);
+      border: 1px solid var(--input-border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      color: #fff;
+      font-size: 0.95rem;
+      outline: none;
+      cursor: pointer;
+    }
+
+    .form-select:focus {
+      border-color: var(--input-focus);
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text-sub);
+      border: none;
+      border-radius: 8px;
+      padding: 10px 18px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 0.2s, color 0.2s;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+    }
+
+    .btn-primary {
+      background: var(--accent-yellow);
+      color: #0b0e14;
+      border: none;
+      border-radius: 8px;
+      padding: 10px 20px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.2s;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-yellow-hover);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. LOGIN PAGE -->
+  <main id="login-page" class="page active">
+    <div class="login-card">
+      <h1 class="login-title">เข้าสู่ระบบ</h1>
+      <form id="login-form">
+        <div class="form-group">
+          <label class="form-label" for="username">Username</label>
+          <input type="text" id="username" class="form-input" autocomplete="username" placeholder="กรอกชื่อผู้ใช้" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="password">Password</label>
+          <input type="password" id="password" class="form-input" autocomplete="current-password" placeholder="กรอกรหัสผ่าน" required>
+        </div>
+        <button type="submit" class="btn-login">Login</button>
+      </form>
+    </div>
+  </main>
+
+  <!-- 2. DASHBOARD PAGE -->
+  <div id="dashboard-page" class="page">
+    <header class="navbar">
+      <div class="brand-title">BORNTODEV DASHBOARD</div>
+      <button id="logout-btn" class="logout-btn">ออกจากระบบ</button>
+    </header>
+
+    <div class="dashboard-container">
+      <section class="content-card">
+        <div class="card-header">
+          <h2 class="card-title">รายการทั้งหมด</h2>
+          <button id="open-add-modal" class="btn-add">+ เพิ่มรายการ</button>
+        </div>
+
+        <div class="table-container">
+          <table class="items-table">
+            <thead>
+              <tr>
+                <th class="col-name">ชื่อรายการ</th>
+                <th class="col-priority">ความสำคัญ</th>
+                <th class="col-action">จัดการ</th>
+              </tr>
+            </thead>
+            <tbody id="items-tbody">
+              <!-- Item rows will be rendered here -->
+            </tbody>
+          </table>
+          <div id="empty-state" class="empty-state" style="display: none;">
+            ไม่มีรายการในขณะนี้ กด "+ เพิ่มรายการ" เพื่อเริ่มต้น
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- ADD ITEM MODAL -->
+  <div id="add-modal" class="modal-overlay">
+    <div class="modal-card">
+      <h3 class="modal-title">เพิ่มรายการใหม่</h3>
+      <form id="add-item-form">
+        <div class="form-group">
+          <label class="form-label" for="item-name">ชื่อรายการ</label>
+          <input type="text" id="item-name" class="form-input" placeholder="เช่น เตรียมแผนการทดสอบ..." required>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="item-priority">ความสำคัญ</label>
+          <select id="item-priority" class="form-select">
+            <option value="High" selected>High</option>
+            <option value="Medium">Medium</option>
+            <option value="Low">Low</option>
+          </select>
+        </div>
+        <div class="modal-actions">
+          <button type="button" id="close-modal-btn" class="btn-secondary">ยกเลิก</button>
+          <button type="submit" class="btn-primary">บันทึก</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- JAVASCRIPT LOGIC -->
+  <script>
+    // State management
+    const defaultItems = [
+      { id: 1, title: 'เตรียมแผนการทดสอบ Playwright', priority: 'High' }
+    ];
+
+    let items = JSON.parse(localStorage.getItem('dashboard_items')) || defaultItems;
+    let isLoggedIn = localStorage.getItem('is_logged_in') === 'true';
+
+    // Elements
+    const loginPage = document.getElementById('login-page');
+    const dashboardPage = document.getElementById('dashboard-page');
+    const loginForm = document.getElementById('login-form');
+    const logoutBtn = document.getElementById('logout-btn');
+    const itemsTbody = document.getElementById('items-tbody');
+    const emptyState = document.getElementById('empty-state');
+    
+    // Modal Elements
+    const addModal = document.getElementById('add-modal');
+    const openAddModalBtn = document.getElementById('open-add-modal');
+    const closeModalBtn = document.getElementById('close-modal-btn');
+    const addItemForm = document.getElementById('add-item-form');
+    const itemNameInput = document.getElementById('item-name');
+    const itemPrioritySelect = document.getElementById('item-priority');
+
+    // Navigation / View Switcher
+    function showPage(pageName) {
+      if (pageName === 'dashboard') {
+        loginPage.classList.remove('active');
+        dashboardPage.classList.add('active');
+        renderItems();
+      } else {
+        dashboardPage.classList.remove('active');
+        loginPage.classList.add('active');
+        loginForm.reset();
+      }
+    }
+
+    // Initialize View
+    if (isLoggedIn) {
+      showPage('dashboard');
+    } else {
+      showPage('login');
+    }
+
+    // Login Handler
+    loginForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      isLoggedIn = true;
+      localStorage.setItem('is_logged_in', 'true');
+      showPage('dashboard');
+    });
+
+    // Logout Handler
+    logoutBtn.addEventListener('click', () => {
+      isLoggedIn = false;
+      localStorage.removeItem('is_logged_in');
+      showPage('login');
+    });
+
+    // Render Table Items
+    function renderItems() {
+      itemsTbody.innerHTML = '';
+      
+      if (items.length === 0) {
+        emptyState.style.display = 'block';
+        return;
+      }
+      emptyState.style.display = 'none';
+
+      items.forEach(item => {
+        const tr = document.createElement('tr');
+        
+        // Priority badge class
+        let badgeClass = 'badge-high';
+        if (item.priority.toLowerCase() === 'medium') badgeClass = 'badge-medium';
+        if (item.priority.toLowerCase() === 'low') badgeClass = 'badge-low';
+
+        tr.innerHTML = `
+          <td class="col-name">${escapeHtml(item.title)}</td>
+          <td class="col-priority">
+            <span class="badge ${badgeClass}">${escapeHtml(item.priority)}</span>
+          </td>
+          <td class="col-action">
+            <button class="btn-delete" data-id="${item.id}">ลบ</button>
+          </td>
+        `;
+        itemsTbody.appendChild(tr);
+      });
+
+      // Attach delete listeners
+      document.querySelectorAll('.btn-delete').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = Number(btn.getAttribute('data-id'));
+          deleteItem(id);
+        });
+      });
+    }
+
+    // Add Item
+    addItemForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const title = itemNameInput.value.trim();
+      const priority = itemPrioritySelect.value;
+
+      if (!title) return;
+
+      const newItem = {
+        id: Date.now(),
+        title: title,
+        priority: priority
+      };
+
+      items.push(newItem);
+      saveItems();
+      renderItems();
+      closeModal();
+    });
+
+    // Delete Item
+    function deleteItem(id) {
+      items = items.filter(item => item.id !== id);
+      saveItems();
+      renderItems();
+    }
+
+    // Save to LocalStorage
+    function saveItems() {
+      localStorage.setItem('dashboard_items', JSON.stringify(items));
+    }
+
+    // Modal Handlers
+    function openModal() {
+      addModal.classList.add('open');
+      itemNameInput.value = '';
+      itemPrioritySelect.value = 'High';
+      itemNameInput.focus();
+    }
+
+    function closeModal() {
+      addModal.classList.remove('open');
+    }
+
+    openAddModalBtn.addEventListener('click', openModal);
+    closeModalBtn.addEventListener('click', closeModal);
+    
+    // Close modal when clicking on dark overlay backdrop
+    addModal.addEventListener('click', (e) => {
+      if (e.target === addModal) {
+        closeModal();
+      }
+    });
+
+    // Close modal on Escape key
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && addModal.classList.contains('open')) {
+        closeModal();
+      }
+    });
+
+    // Simple XSS protection utility
+    function escapeHtml(text) {
+      const div = document.createElement('div');
+      div.textContent = text;
+      return div.innerHTML;
+    }
+  </script>
+</body>
+</html>
