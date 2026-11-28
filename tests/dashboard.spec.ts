@@ -17,8 +17,5 @@ test.describe("Dashboard Tests", () => {
       // ตรวจสอบว่ามีข้อมูลที่เพิ่มขึ้นมาในตารางแล้ว
       await expect(page.locator(".items-table")).toContainText("ข้อมูลทดสอบ1");
     });
-
   });
 });
-
-
