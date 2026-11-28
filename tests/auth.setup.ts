@@ -8,8 +8,8 @@ test('Authentication And Save Storage', async ({page}) => {
 
     // 2.กรอก username | password ที่ถูกต้อง
     await page.getByTestId('user-input').fill('admin');
-    await page.getByAltText('password-input').fill('1234');
-    await page.click('btn-login');
+    await page.getByTestId('password-input').fill('1234');
+    await page.click('.btn-login');
 
     // 3.ตรวจสอบว่ามีการเปลี่ยนหน้าไปยังหน้า Dashboard
      await expect(page.locator('#dashboard-page')).toBeVisible();
