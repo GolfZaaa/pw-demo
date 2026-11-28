@@ -498,7 +498,7 @@
           >
         </div>
         <!-- 4. เพิ่ม data-testid และ id ให้ปุ่ม -->
-        <button type="submit" class="btn-login" data-testid="login">Login</button>
+        <button type="submit" class="btn-login">Login</button>
       </form>
     </div>
   </main>
@@ -545,11 +545,11 @@
       <form id="add-item-form">
         <div class="form-group">
           <label class="form-label" for="item-name">ชื่อรายการ</label>
-          <input type="text" id="item-name" class="form-input" placeholder="เช่น เตรียมแผนการทดสอบ..." required>
+          <input type="text" id="item-name" data-testid="item-name" class="form-input-username" placeholder="เช่น เตรียมแผนการทดสอบ..." required>
         </div>
         <div class="form-group">
           <label class="form-label" for="item-priority">ความสำคัญ</label>
-          <select id="item-priority" class="form-select">
+          <select id="item-priority" class="form-select" data-testid="item-dropdown">
             <option value="High" selected>High</option>
             <option value="Medium">Medium</option>
             <option value="Low">Low</option>

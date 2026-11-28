@@ -23,6 +23,7 @@ test.describe('E2E Flow', () => {
             await expect(errorMessage).toBeVisible();
 
             // เช็คข้อความว่าตรงกับที่ระบบต้องการไหม
+
             await expect(errorMessage).toContainText('ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง');
         });
 
@@ -34,8 +35,21 @@ test.describe('E2E Flow', () => {
 
             // ตรวจสอบว่าเข้าหน้า Dashboard สำเร็จ
             await expect(page.locator('.brand-title')).toHaveText('BORNTODEV DASHBOARD');
-            await expect(page.locator('#dashboard-page')).toBeHidden();
-            await expect(page.locator('#login-page')).toBeVisible();
+            await expect(page.locator('#dashboard-page')).toBeVisible();
+            await expect(page.locator('#login-page')).toBeHidden();
         });
+
     });
+
+        // Test Case 2 : การใช้งาน Dashboard หลังจากเข้าสู่ระบบสำเร็จ
+    test.describe('Dashboard Tests', () => {
+
+        test('Case 1: เพิ่มข้อมูลใน Dashboard', async ({page}) => {
+            await page.click('.btn-add');
+            await page.getByTestId('item-name').fill('ข้อมูลทดสอบ1');
+            await page.getByTestId('item-dropdown').fill('High');
+            await page.click('.btn-primary');
+        })
+    })
+
 });
