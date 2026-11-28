@@ -54,5 +54,16 @@ test.describe("Dashboard Tests", () => {
         .locator(".btn-delete")
         .click();
     });
+
+    // Test Case 5 : การออกจากระบบ
+    test("Case 5 : การออกจากระบบ", async ({ page}) => {
+      await page.click(".logout-btn");
+      await expect(page.locator("#login-page")).toBeVisible();
+      await expect(page.locator("#dashboard-page")).toBeHidden();
+
+      // ตรวจสอบว่า Token ถูกลบออกจาก Local Storage แล้ว
+      const token = await page.evaluate(() => localStorage.getItem("token"));
+      expect(token).toBeNull();
+    })
   });
 });
