@@ -1,0 +1,24 @@
+import test, { expect } from "playwright/test";
+
+test.describe("Dashboard Tests", () => {
+  test.describe("E2E Flow", () => {
+    // ก่อนเริ่มทุก Test Case ให้ไปที่หน้าเว็ปก่อนเสมอ
+    test.beforeEach(async ({ page }) => {
+      await page.goto("http://127.0.0.1:8080");
+    });
+    // Test Case 1 : การเพิ่มข้อมูลใน Dashboard
+    test("Case 1: เพิ่มข้อมูลใน Dashboard", async ({ page }) => {
+      await page.click(".btn-add");
+      await page.getByTestId("item-name").fill("ข้อมูลทดสอบ1");
+      await page.getByTestId("item-dropdown").selectOption("Low");
+      await page.click(".btn-primary");
+      // ตรวจสอบว่า Modal ปิดหลังทำการเพิ่มข้อมูลเรียบร้อยแล้ว
+      await expect(page.locator(".modal-overlay")).not.toHaveClass(/open/);
+      // ตรวจสอบว่ามีข้อมูลที่เพิ่มขึ้นมาในตารางแล้ว
+      await expect(page.locator(".items-table")).toContainText("ข้อมูลทดสอบ1");
+    });
+
+  });
+});
+
+
