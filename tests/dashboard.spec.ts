@@ -26,7 +26,11 @@ test.describe("Dashboard Tests", () => {
         await page.click(".btn-secondary");
     });
 
-
+      // Test Case 3 : การยกเลิกการเพิ่มข้อมูลใน Dashboard กรณีไม่ใส่ข้อมูล
+    test("Case 3 : ยกเลิกการเพิ่มข้อมูลใน Dashboard กรณีไม่ใส่ข้อมูล", async ({ page}) => {
+        await page.click(".btn-add");
+        await page.click(".btn-secondary");
+    });
 
 
   });
