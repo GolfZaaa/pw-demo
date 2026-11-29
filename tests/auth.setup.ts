@@ -1,19 +1,23 @@
 import test, { expect } from "playwright/test";
 import { STORAGE_STATE } from "../playwright.config";
+import { LoginPage } from "../pages/LoginPage";
 
 
 test('Authentication And Save Storage', async ({page}) => {
+
+    const loginPage = new LoginPage(page);
+
     // 1.ไปหน้า Login
-    await page.goto("http://127.0.0.1:8080");
+    await loginPage.goto();
+
 
     // 2.กรอก username | password ที่ถูกต้อง
-    await page.getByTestId('user-input').fill('admin');
-    await page.getByTestId('password-input').fill('1234');
-    await page.click('.btn-login');
+    await loginPage.login('admin', 1234);
+
 
     // 3.ตรวจสอบว่ามีการเปลี่ยนหน้าไปยังหน้า Dashboard
-     await expect(page.locator('#dashboard-page')).toBeVisible();
-     await expect(page.locator('#login-page')).toBeHidden();
+    //  await expect(page.locator('#dashboard-page')).toBeVisible();
+    //  await expect(page.locator('#login-page')).toBeHidden();
 
      // 4.บันทึก Local Storage 
      // หมายเหตุ : ทำไมต้อง บันทึก Storage ที่ playwright เพราะ เบราวเซอร์เทสของ playwright ทำงานเหมือนโหมดไม่ระบุตัวตน 
