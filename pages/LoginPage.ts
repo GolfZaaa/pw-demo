@@ -8,6 +8,7 @@ export class LoginPage {
     get passwordInput() { return this.page.getByTestId("password-input")};
     get loginButton() { return this.page.locator(".btn-login")};
     get errorMessage() { return this.page.locator(".error-message")};
+    get loginPageContainer() { return this.page.locator("#login-page")};
 
     async login(username: string, password: number) {
         await this.usernameInput.fill(username);

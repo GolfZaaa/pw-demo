@@ -14,7 +14,7 @@ import { DashboardPage } from "../pages/DashboardPage";
 
     test.beforeEach( async ({ page }) => {
       loginPage = new LoginPage(page);
-      // dashboardPage = new DashboardPage(page);
+      dashboardPage = new DashboardPage(page);
       await loginPage.goto();
     })
     
@@ -40,7 +40,7 @@ import { DashboardPage } from "../pages/DashboardPage";
       await expect(page.locator(".brand-title")).toHaveText(
         "BORNTODEV DASHBOARD",
       );
-      await expect(page.locator("#dashboard-page")).toBeVisible();
-      await expect(page.locator("#login-page")).toBeHidden();
+      await expect(dashboardPage.dashboardPageContainer).toBeVisible();
+      await expect(loginPage.loginPageContainer).toBeHidden();
     });
   });
